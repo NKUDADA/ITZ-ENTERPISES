@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { mockCloud } from './cloud-fixture';
 import { demoWorkspace, templates } from '../../src/lib/business';
 
 test.beforeEach(async ({ context }) => {
@@ -13,6 +14,7 @@ test.beforeEach(async ({ context }) => {
       }),
     }),
   );
+  await mockCloud(context);
 });
 
 for (const template of templates) {
@@ -22,11 +24,8 @@ for (const template of templates) {
     doc.template = template.id;
     doc.font =
       template.id === 'editorial' ? 'serif' : template.id === 'blueprint' ? 'mono' : 'sans';
-    await page.addInitScript(
-      (data) => localStorage.setItem('itz-studio-local-v1', JSON.stringify(data)),
-      w,
-    );
-    await page.goto('/');
+    await mockCloud(page, w);
+    await page.goto('/admin');
     await page.getByRole('button', { name: /^Invoices/ }).click();
     await page.getByRole('button', { name: /^I-ITZ-.*001$/ }).click();
     await expect(page.locator('dialog .document')).toHaveClass(

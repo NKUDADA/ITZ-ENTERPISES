@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useId, type ReactNode } from 'react';
-import { X, ArrowUpRight, FileText } from 'lucide-react';
+import { X, FileText } from 'lucide-react';
 export function Brand({
   compact = false,
   showStudioLabel = true,
@@ -10,13 +10,16 @@ export function Brand({
 }) {
   return (
     <div className="brand">
-      <div className="brand-mark">
-        ITZ
-        <span />
-      </div>
+      <img
+        className={showStudioLabel ? 'brand-helmet' : 'brand-print-emblem'}
+        src={showStudioLabel ? '/brand/logo/helmet.webp' : '/brand/logo/emblem-mono-navy.webp'}
+        width={showStudioLabel ? 44 : 74}
+        height={showStudioLabel ? 44 : 38}
+        alt={compact ? 'ITZ Engineering' : ''}
+      />
       {!compact && (
         <div>
-          <strong>ENGINEERING</strong>
+          <strong>ITZ ENGINEERING</strong>
           {showStudioLabel && <small>BUSINESS STUDIO</small>}
         </div>
       )}
@@ -133,17 +136,31 @@ export function Stat({
   value,
   detail,
   accent = false,
+  tone,
+  icon,
 }: {
   label: string;
   value: string;
   detail: string;
   accent?: boolean;
+  tone?: 'default' | 'accent' | 'alert';
+  icon?: ReactNode;
 }) {
+  const cls =
+    tone === 'alert'
+      ? 'stat alert-tone'
+      : accent || tone === 'accent'
+        ? 'stat accent'
+        : 'stat';
   return (
-    <div className={'stat ' + (accent ? 'accent' : '')}>
+    <div className={cls}>
       <div className="stat-label">
-        {label}
-        <ArrowUpRight size={17} />
+        <span>{label}</span>
+        {icon && (
+          <span className="stat-icon-chip" aria-hidden="true">
+            {icon}
+          </span>
+        )}
       </div>
       <strong>{value}</strong>
       <small>{detail}</small>
